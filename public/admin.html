@@ -1,0 +1,567 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Producer Dashboard — TOOLZ</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="admin-body">
+
+<div id="loginPanel" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <a class="brand" href="/">
+      <span class="brand-mark">T</span>
+      <span>TOOLZ <b>SOUND</b></span>
+    </a>
+
+    <p class="eyebrow">PRIVATE STUDIO ACCESS</p>
+    <h1>Producer <em>login.</em></h1>
+
+    <label>
+      Email
+      <input id="loginEmail" type="email" required autocomplete="username">
+    </label>
+
+    <label>
+      Password
+      <div class="password-input-wrap">
+        <input id="loginPassword" type="password" required autocomplete="current-password">
+        <button
+          type="button"
+          class="password-toggle"
+          data-toggle-password="loginPassword"
+          aria-label="Show password"
+          aria-pressed="false"
+        >
+          <i class="fa-regular fa-eye" aria-hidden="true"></i>
+        </button>
+      </div>
+    </label>
+
+    <button class="button button-light full" type="submit">
+      Sign in securely
+    </button>
+
+    <p id="loginError" class="form-error"></p>
+    <a class="muted-link" href="#" id="forgotPassword">Forgot password?</a>
+  </form>
+</div>
+
+<div id="dashboard" class="dashboard hidden">
+
+  <aside class="admin-sidebar" id="adminSidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">T</span>
+      <span>TOOLZ <b>STUDIO</b></span>
+    </a>
+
+    <p class="eyebrow">WORKSPACE</p>
+
+    <button class="side-link active" data-tab="overview">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      Overview
+    </button>
+
+    <button class="side-link" data-tab="beats">
+      <i class="fa-solid fa-music" aria-hidden="true"></i>
+      Beat manager
+    </button>
+
+    <button class="side-link" data-tab="orders">
+      <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+      Orders
+    </button>
+
+    <button class="side-link" data-tab="settings">
+      <i class="fa-solid fa-gear" aria-hidden="true"></i>
+      Settings
+    </button>
+
+    <button id="logoutBtn" class="side-link logout">
+      <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+      Sign out
+    </button>
+
+    <div class="sidebar-foot">
+      PRIVATE PRODUCER AREA<br>
+      TOOLZ SOUND
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <div class="admin-top">
+      <div class="admin-heading-group">
+  <button
+    type="button"
+    id="adminMenuToggle"
+    class="admin-menu-toggle"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    aria-controls="adminSidebar"
+  >
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+  </button>
+
+    <div>
+        <p class="eyebrow">PRODUCER WORKSPACE</p>
+        <h1 id="adminHeading">Overview</h1>
+    </div>
+    </div>
+
+      <a class="button button-outline small" href="/" target="_blank">
+        View website
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <section class="admin-tab" id="tab-overview">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Published beats</span>
+          <strong id="statBeats">—</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Orders</span>
+          <strong id="statOrders">—</strong>
+        </article>
+
+        <article class="stat-card">
+          <span>Paid revenue</span>
+          <strong id="statRevenue">—</strong>
+        </article>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Quick actions</h2>
+        <p>Upload a new instrumental, update prices or review recent customer orders.</p>
+        <button class="button button-light" data-go="beats">
+          Manage beats
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="admin-tab hidden" id="tab-beats">
+      <div class="panel-head">
+        <div>
+          <h2>Your catalogue</h2>
+          <p>Manage instrumentals and their downloadable formats.</p>
+        </div>
+
+        <button class="button button-light" id="newBeatBtn">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          Add a beat
+        </button>
+      </div>
+
+        <div class="admin-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+                type="search"
+                id="beatSearch"
+                placeholder="Search beats by title, genre, mood, BPM or key..."
+                autocomplete="off"
+                aria-label="Search beat catalogue"
+            >
+            </div>
+
+            <div id="adminBeatList" class="admin-list">
+
+        </div>
+
+      <form id="beatForm" class="admin-panel hidden">
+        <div class="panel-head">
+          <h2 id="beatFormTitle">Add new beat</h2>
+
+          <button type="button" class="icon-button" id="closeBeatForm" aria-label="Close form">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <input type="hidden" id="editBeatId">
+
+        <div class="form-grid">
+          <label>
+            Beat title
+            <input id="beatTitle" required maxlength="120">
+          </label>
+
+          <label>
+            Genre
+            <input id="beatGenre" placeholder="Afrobeats, R&B...">
+          </label>
+
+          <label>
+            BPM
+            <input id="beatBpm" type="number" min="1" max="300">
+          </label>
+
+          <label>
+            Musical key
+            <input id="beatKey" placeholder="e.g. F minor">
+          </label>
+
+          <label>
+            Mood
+            <input id="beatMood" placeholder="Dark, uplifting...">
+          </label>
+
+          <div class="cover-upload-field">
+            <label for="beatCover">Cover artwork</label>
+
+            <input
+              id="beatCover"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            >
+
+            <small class="form-note">
+              JPEG, PNG, WebP or GIF. Maximum file size: 5MB.
+              Leave empty to keep the existing artwork when editing.
+            </small>
+
+            <div id="beatCoverPreview" class="cover-preview hidden">
+              <img id="beatCoverPreviewImage" src="" alt="Beat artwork preview">
+              <span id="beatCoverPreviewLabel">Artwork preview</span>
+            </div>
+          </div>
+        </div>
+
+        <label>
+          Description
+          <textarea id="beatDescription" rows="3"></textarea>
+        </label>
+
+        <div class="audio-file-field">
+            <label for="previewFile">One-minute preview audio file (MP3 recommended)</label>
+            <input
+                id="previewFile"
+                type="file"
+                accept="audio/mpeg,audio/mp3,audio/wav"
+            >
+            <small id="previewFileName" class="audio-file-name">
+                No preview file selected.
+            </small>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Preview duration cap (seconds)
+            <input id="previewSeconds" type="number" min="15" max="60" value="60">
+          </label>
+
+          <label>
+            Publish status
+            <select id="beatPublished">
+              <option value="true">Published</option>
+              <option value="false">Draft</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="file-upload-area">
+          <h3>Sale files / licence options</h3>
+          <p>Upload the original file for each offer. Files are stored privately.</p>
+
+          <div id="offersContainer"></div>
+
+          <button type="button" class="button button-outline small" id="addOfferBtn">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            Add format / licence
+          </button>
+        </div>
+
+        <label>
+          Licence agreement for this beat
+          <textarea
+            id="beatAgreement"
+            rows="6"
+            placeholder="Explain permitted use, distribution limits, credit, exclusivity and restrictions."
+            required
+          ></textarea>
+        </label>
+
+        <button class="button button-light" type="submit" id="saveBeatBtn">
+          Save beat
+        </button>
+
+        <p id="beatFormMessage" class="form-note"></p>
+      </form>
+    </section>
+
+    <section class="admin-tab hidden" id="tab-orders">
+      <div class="admin-panel">
+        <h2>Customer orders</h2>
+        <p>Only verified paid orders unlock downloads.</p>
+        <div class="admin-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+                type="search"
+                id="orderSearch"
+                placeholder="Search by order ID, customer, email, beat or payment..."
+                autocomplete="off"
+                aria-label="Search customer orders"
+            >
+        </div>
+
+        <div id="adminOrders" class="admin-list"></div>
+      </div>
+    </section>
+
+    <section class="admin-tab hidden" id="tab-settings">
+
+      <form id="settingsForm" class="admin-panel">
+        <h2>Public profile & contact</h2>
+
+        <label>
+          Producer display name
+          <input id="settingName" value="TOOLZ SOUND">
+        </label>
+
+        <label>
+          Biography
+          <textarea id="settingBio" rows="4"></textarea>
+        </label>
+
+        <div class="form-grid">
+          <!-- <label>
+            WhatsApp number (international format)
+            <input id="settingWhatsApp" placeholder="2348012345678">
+          </label> -->
+
+          <label>
+            Public email
+            <input id="settingEmail" type="email">
+          </label>
+
+          <label>
+            Instagram URL
+            <input id="settingInstagram" type="url">
+          </label>
+
+          <label>
+            YouTube URL
+            <input id="settingYoutube" type="url">
+          </label>
+        </div>
+
+        <button class="button button-light">Save profile</button>
+      </form>
+
+            <div class="admin-panel" id="heroImagePanel">
+        <h2>Homepage hero image</h2>
+        <p>Upload a new image to replace the producer photo on your homepage.</p>
+
+        <div id="heroImagePreview" class="hero-image-preview hidden">
+          <img
+            id="heroImagePreviewImage"
+            src=""
+            alt="Current homepage hero image"
+          >
+          <small>Current homepage image</small>
+        </div>
+
+        <label for="heroImageFile">
+          Choose a new image
+          <input
+            id="heroImageFile"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+          >
+        </label>
+
+        <small class="form-note">
+          JPEG, PNG, WebP or GIF. Maximum file size: 5MB.
+        </small>
+
+        <div class="hero-image-actions">
+          <button
+            type="button"
+            class="button button-light"
+            id="saveHeroImageBtn"
+          >
+            Upload hero image
+          </button>
+
+          <button
+            type="button"
+            class="button button-outline"
+            id="deleteHeroImageBtn"
+            disabled
+          >
+            Delete hero image
+          </button>
+        </div>
+      </div>
+
+        <form id="passwordForm" class="admin-panel">
+            <h2>Change password</h2>
+
+            <label>
+                New password
+                <div class="password-input-wrap">
+                <input
+                    id="newPassword"
+                    type="password"
+                    minlength="10"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+                <button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle-password="newPassword"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                >
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+                </div>
+            </label>
+
+            <small class="form-note">
+                Use at least 10 characters.
+            </small>
+
+            <button class="button button-outline" type="submit">
+                Update password
+            </button>
+        </form>
+
+        <form id="emailForm" class="admin-panel">
+            <h2>Change login email</h2>
+
+            <p>
+                Enter your new email address. A six-digit verification code
+                will be sent to that address.
+            </p>
+
+            <label>
+                New email
+                <input
+                id="newEmail"
+                type="email"
+                maxlength="254"
+                autocomplete="email"
+                required
+                >
+            </label>
+
+            <button
+                id="requestEmailCodeBtn"
+                class="button button-outline"
+                type="submit"
+            >
+                Send verification code
+            </button>
+
+            <div id="emailVerificationSection" class="hidden">
+                <hr>
+
+                <h3>Verify your new email</h3>
+
+                <p>
+                Enter the six-digit code sent to your new email address.
+                </p>
+
+                <label>
+                Verification code
+                <input
+                    id="emailVerificationCode"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    placeholder="000000"
+                >
+                </label>
+
+                <button
+                id="verifyEmailCodeBtn"
+                class="button button-outline"
+                type="button"
+                >
+                Verify and update email
+                </button>
+
+                <button
+                id="cancelEmailChangeBtn"
+                class="button button-outline"
+                type="button"
+                >
+                Cancel
+                </button>
+            </div>
+        </form>
+
+      <div class="admin-panel">
+        <h2>Payment & email integrations</h2>
+        <p>
+          Payment secret keys and Brevo credentials are configured on the server,
+          never in this dashboard or public JavaScript.
+        </p>
+        <p class="form-note">See README.md → Environment setup.</p>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<div
+  id="confirmModal"
+  class="confirm-modal hidden"
+  aria-hidden="true"
+>
+  <div
+    class="confirm-modal-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmModalTitle"
+    aria-describedby="confirmModalMessage"
+  >
+    <div class="confirm-modal-icon">
+      <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+    </div>
+
+    <h2 id="confirmModalTitle">Delete beat?</h2>
+
+    <p id="confirmModalMessage">
+      Are you sure you want to delete this beat?
+    </p>
+
+    <div class="confirm-modal-actions">
+      <button
+        type="button"
+        id="confirmModalCancel"
+        class="button button-outline"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        id="confirmModalConfirm"
+        class="button button-danger"
+      >
+        Delete beat
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/config.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>

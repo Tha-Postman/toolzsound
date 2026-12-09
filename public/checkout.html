@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Checkout — TOOLZ SOUND</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">T</span>
+      <span>TOOLZ <b>SOUND</b></span>
+    </a>
+
+    <nav>
+      <a href="/">Home</a>
+      <a href="/#beats">Beat store</a>
+    </nav>
+  </header>
+
+  <main class="checkout-wrap">
+    <a class="text-link" href="/" id="backLink">← Back to store</a>
+
+    <h1>Complete your purchase</h1>
+    <p class="form-note">
+      Complete your details below to purchase and download your beat.
+    </p>
+
+    <div id="checkoutLoading" class="checkout-card">
+      Loading your selected beat…
+    </div>
+
+    <div id="checkoutContent" hidden>
+      <section class="checkout-summary">
+        <h2>Order summary</h2>
+
+        <div id="orderSummary">
+          <!-- Populated by checkout.js -->
+        </div>
+      </section>
+
+      <section class="checkout-card">
+        <h2>Your details</h2>
+
+        <form id="checkoutForm">
+          <label for="buyerName">Full name</label>
+          <input
+            id="buyerName"
+            name="buyer_name"
+            type="text"
+            maxlength="120"
+            autocomplete="name"
+            placeholder="Your full name"
+            required
+          >
+
+          <label for="buyerEmail">Email address</label>
+          <input
+            id="buyerEmail"
+            name="buyer_email"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            placeholder="Where should we send your purchase?"
+            required
+          >
+
+          <label for="buyerCountry">Country</label>
+          <input
+            id="buyerCountry"
+            name="buyer_country"
+            type="text"
+            maxlength="100"
+            autocomplete="country-name"
+            placeholder="Your country"
+            required
+          >
+
+          <label for="currencySelect">Payment currency</label>
+          <select id="currencySelect" name="currency" required>
+            <option value="NGN">NGN — Nigerian Naira</option>
+            <option value="USD">USD — US Dollar</option>
+          </select>
+
+          <div class="divider"></div>
+
+          <h2>Payment method</h2>
+
+          <label for="gatewaySelect">Choose how you want to pay</label>
+          <select id="gatewaySelect" name="gateway" required>
+            <option value="">Loading payment methods…</option>
+          </select>
+
+          <p id="paymentInfo" class="form-note"></p>
+
+          <div class="divider"></div>
+
+          <h2>Licence agreement</h2>
+
+          <div class="agreement-box">
+            <div id="agreementText" class="agreement-text">
+              Loading licence agreement…
+            </div>
+          </div>
+
+          <label class="checkline" for="acceptAgreement">
+            <input
+              id="acceptAgreement"
+              type="checkbox"
+              required
+            >
+            <span>
+              I have read and agree to the licence agreement for this purchase.
+            </span>
+          </label>
+
+          <div id="checkoutError" class="form-error" hidden></div>
+
+          <button
+            type="submit"
+            id="payButton"
+            class="primary-button"
+          >
+            Continue to payment
+          </button>
+
+          <p class="form-note">
+            Your payment is processed securely by the selected payment provider.
+            Your purchased audio will be delivered to your email after payment
+            is confirmed.
+          </p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

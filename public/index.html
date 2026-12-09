@@ -1,0 +1,223 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Official beat store of TOOLZ MR. PRODUCER. Discover instrumentals and purchase licences securely.">
+  <title>TOOLZ SOUND — Official Beat Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">T</span>
+      <span>TOOLZ <b>SOUND</b></span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-controls="mainNav"
+      aria-expanded="false"
+    >
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <nav id="mainNav">
+      <a href="#beats">Beats</a>
+      <a href="#about">About</a>
+      <a href="#licensing">Licensing</a>
+      <a href="#contact">Contact</a>
+
+      <button class="currency-switch" id="currencyToggle" type="button">
+        ₦ NGN <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+
+      <a class="nav-cta" href="#beats">
+        Explore beats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse"></span> INDEPENDENT SOUND.</p>
+
+        <h1>NO BAD<br><span>SOUNDS</span> WITH<br>TOOLZ SOUND.</h1>
+
+        <p class="hero-sub">
+          Original instrumentals built for artists with something to say.
+          Find your sound, choose your licence, and make it yours.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-light" href="#beats">
+            Explore the beats <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a class="text-link" href="#about">
+            Meet the producer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <div><strong>100%</strong><small>Original production</small></div>
+          <i></i>
+          <div><strong>24/7</strong><small>Digital beat store</small></div>
+          <i></i>
+          <div><strong>Worldwide</strong><small>Artist access</small></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <div class="photo-placeholder">
+            <span>COVER<br>PHOTO</span>
+            <small>Upload a cover photo</small>
+          </div>
+        </div>
+
+        <div class="hero-stamp">
+          <span>TOOLZ<br>SOUND</span>
+          <b>VERIFIED</b>
+        </div>
+
+        <div class="vertical-note">TOOLZ SOUND · OFFICIAL BEAT STORE</div>
+      </div>
+
+      <div class="hero-bottom-line">
+        <span>SCROLL TO DISCOVER</span>
+        <span>EST. FOR THE NEXT WAVE</span>
+      </div>
+    </section>
+
+    <section class="section beats-section" id="beats">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE CATALOGUE</p>
+          <h2>Find your <em>next record.</em></h2>
+        </div>
+        <p class="section-intro">
+          Explore original beats, preview the energy, and choose the right licence for your release.
+        </p>
+      </div>
+
+      <div class="store-toolbar">
+        <label class="searchbox">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="beatSearch" type="search" placeholder="Search beats, moods or genres...">
+        </label>
+
+        <select id="genreFilter" aria-label="Filter by genre">
+          <option value="">All genres</option>
+        </select>
+
+        <select id="sortBeats" aria-label="Sort beats">
+          <option value="newest">Newest first</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+        </select>
+      </div>
+
+    <div class="beat-list-scroll">
+      <div class="beat-grid" id="beatGrid">
+        <div class="empty-state">Loading the catalogue…</div>
+      </div>
+    </div>
+    </section>
+
+    <section class="manifesto" id="about">
+      <div class="manifesto-mark">TOOLZ<span>.</span></div>
+
+      <div>
+        <p class="eyebrow">BEHIND THE SOUND</p>
+        <h2>Built on feeling.<br><em>Finished with intention.</em></h2>
+        <p id="producerBio">
+          TOOLZ SOUND creates distinctive instrumentals for artists,
+          creators and storytellers.
+        </p>
+        <a href="#contact" class="text-link">
+          Work with the producer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="manifesto-side">SOUND IS<br>THE SIGNATURE.</div>
+    </section>
+
+    <section class="section licensing-section" id="licensing">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CLEAR TERMS. CREATIVE FREEDOM.</p>
+          <h2>Choose your <em>licence.</em></h2>
+        </div>
+        <p class="section-intro">
+          Every beat listing explains exactly what is included.
+          The applicable agreement is shown before payment.
+        </p>
+      </div>
+
+      <div class="licence-note">
+        <span class="licence-icon">
+          <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
+        </span>
+        <div>
+          <h3>Know what you're buying.</h3>
+          <p>
+            Usage rights, distribution limits, credit requirements and file
+            formats are displayed at checkout. Always read the specific
+            licence attached to your selected product.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact">
+      <div>
+        <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
+        <h2>Let's make<br><em>something matter.</em></h2>
+      </div>
+
+      <div class="contact-actions">
+        <a id="instagramLink" class="button button-light" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+            Follow on Instagram <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a id="emailLink" class="button button-outline" href="mailto:">
+          Send an email <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#">
+      <span class="brand-mark">T</span>
+      <span>TOOLZ <b>SOUND</b></span>
+    </a>
+
+    <span>© <span id="year"></span> TOOLZ SOUND. ALL RIGHTS RESERVED.</span>
+    <a href="/admin.html">Producer login <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </footer>
+
+  <!-- <a class="float-contact" id="floatWhatsApp" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a> -->
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/store.js"></script>
+</body>
+</html>
